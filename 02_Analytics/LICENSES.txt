@@ -1,0 +1,12 @@
+Проверка 17.12.2026. Сохраните атрибуцию и ссылки при передаче.
+
+art, history, archive — Yulin Wang, Wei Duan, Lihong Ding, Debo Dong, Xu Lei. A test-retest resting and cognitive state EEG dataset. https://doi.org/10.18112/openneuro.ds004148.v1.0.0 и https://doi.org/10.1038/s41597-022-01607-9
+CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+states — Healthy Brain Network (HBN) EEG Release 3, Child Mind Institute. Seyed Yahya Shirazi, Alexandre Franco, Mauricio Scopel Hoffmann, Nathalia B. Esper, Dung Truong, Arnaud Delorme, Michael Milham, Scott Makeig.
+https://doi.org/10.18112/openneuro.ds005507.v1.0.1
+https://doi.org/10.1101/2024.10.03.615261
+https://doi.org/10.1038/sdata.2017.181
+Записи HBN и адаптированные данные HBN в этом комплекте распространяются на условиях CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Сохраняйте авторство, условия и отметку о переработке, распространяйте адаптации под той же лицензией. Материалы фильмов не входят в комплект.
+
+Изменения обоих наборов — выбор части каналов и времени, фильтрация, уменьшение частоты, ограничение амплитуды, псевдонимизация и конвертация. Авторы исходных наборов не отвечают за задания и результаты. Используйте только условные коды для сравнения записей. Не пытайтесь идентифицировать людей.
