@@ -1,0 +1,49 @@
+{
+  "description": "Per-record affine min/max mapping band power -> art parameters",
+  "ranges": {
+    "width_px": [
+      55.0,
+      330.0
+    ],
+    "contrast": [
+      70.0,
+      235.0
+    ],
+    "chord": [
+      0.035,
+      0.16
+    ],
+    "brightness": [
+      0.007,
+      0.072
+    ]
+  },
+  "signs": {
+    "alpha_to_width": "+",
+    "beta_to_contrast": "+",
+    "alpha_to_chord": "+",
+    "beta_to_brightness": "+"
+  },
+  "feature_definition": {
+    "window": "Hann, 250 samples, periodic (fftbins=True)",
+    "hop_samples": 5,
+    "alpha_hz": "[8, 13)",
+    "beta_hz": "[13, 30]",
+    "psd": "one-sided |FFT|^2, band sum * 0.5, mean over 10 channels",
+    "grid": "0..29.96 s, step 0.04 s, 750 points, constant edge interpolation"
+  },
+  "record_affine_coefficients": {
+    "84fe9b776dac": {
+      "alpha_min": 6.3683335229747176,
+      "alpha_span": 490.42755974455855,
+      "beta_min": 8.668878010209111,
+      "beta_span": 67.13837286683267
+    },
+    "060536dba7c6": {
+      "alpha_min": 19.047746663138287,
+      "alpha_span": 99.50201588186113,
+      "beta_min": 5.719757127491385,
+      "beta_span": 14.968962009623581
+    }
+  }
+}
