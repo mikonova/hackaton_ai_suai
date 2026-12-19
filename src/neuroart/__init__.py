@@ -1,0 +1,1 @@
+"""NeuroArt hackathon solution package."""

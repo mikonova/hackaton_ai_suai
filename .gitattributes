@@ -1,0 +1,9 @@
+# Normalise text files, keep binary media untouched.
+* text=auto eol=lf
+*.mp4 binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.npz binary
+*.ipynb text eol=lf

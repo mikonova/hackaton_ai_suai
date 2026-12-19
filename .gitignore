@@ -1,0 +1,25 @@
+# Local Python virtual environment (tooling, not project sources)
+bin/
+etc/
+include/
+lib/
+lib64
+share/
+pyvenv.cfg
+.venv/
+venv/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Scratch builds / intermediate validation outputs
+work/
+submission_rebuilt/
+*.tmp
+.DS_Store

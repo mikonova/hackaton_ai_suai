@@ -1,0 +1,112 @@
+{
+  "record_id": "84fe9b776dac",
+  "csv_vs_own_features": {
+    "r_alpha_width": 0.999999999999999,
+    "r_beta_contrast": 0.9999999999999984,
+    "r_alpha_chord": 0.9999999999999993,
+    "r_beta_brightness": 0.9999999999999999
+  },
+  "param_ranges": {
+    "width_px": [
+      55.0,
+      330.0
+    ],
+    "contrast": [
+      70.0,
+      235.0
+    ],
+    "chord": [
+      0.045,
+      0.20999999999999996
+    ],
+    "brightness": [
+      0.006,
+      0.065
+    ]
+  },
+  "wav": {
+    "samples": 720000,
+    "sample_rate": 24000,
+    "channels": 1,
+    "sample_width_bytes": 2,
+    "duration_s": 30.0,
+    "float_peak": 0.44001269498708506,
+    "float_peak_dbfs": -7.130695866489708,
+    "pcm_clipped_samples": 0,
+    "pcm_peak_abs": 14418
+  },
+  "audio_wav_diagnostics": {
+    "samples": 720000,
+    "duration_s": 30.0,
+    "peak": 0.44000244140625,
+    "peak_dbfs": -7.130898275443485,
+    "clipped_samples": 0,
+    "marker_onsets_s": {
+      "4.0": 4.0,
+      "15.0": 15.0,
+      "26.0": 26.0
+    },
+    "marker_errors_s": {
+      "4.0": 0.0,
+      "15.0": 0.0,
+      "26.0": 0.0
+    },
+    "max_abs_sync_error_s": 0.0
+  },
+  "audio_mp4_diagnostics": {
+    "samples": 720000,
+    "duration_s": 30.0,
+    "peak": 0.44036865234375,
+    "peak_dbfs": -7.123672077324475,
+    "clipped_samples": 0,
+    "marker_onsets_s": {
+      "4.0": 4.0,
+      "15.0": 15.0,
+      "26.0": 26.0
+    },
+    "marker_errors_s": {
+      "4.0": 0.0,
+      "15.0": 0.0,
+      "26.0": 0.0
+    },
+    "max_abs_sync_error_s": 0.0
+  },
+  "audio_spectral_check": {
+    "r_audio_low_vs_chord": 0.9992316337714422,
+    "r_audio_high_vs_brightness": 0.999982135723362,
+    "low_amplitude_mae": 0.001380194982670839,
+    "high_amplitude_mae": 3.603669522257257e-05,
+    "low_amplitude_bias": -1.2812607392897995e-05,
+    "high_amplitude_bias": 8.834432387086697e-06
+  },
+  "marker_frames_visual": [
+    100,
+    375,
+    650
+  ],
+  "marker_frames_neuroart": [
+    100,
+    375,
+    650
+  ],
+  "marker_frame_errors": [
+    0,
+    0,
+    0
+  ],
+  "pixel_measurement": {
+    "frames": 750,
+    "width_px_mean_declared": 161.72275777072596,
+    "width_px_mean_measured": 161.696,
+    "width_px_mae": 0.24222713312151106,
+    "width_px_bias": -0.026757770725990174,
+    "contrast_mean_declared": 123.87073591257523,
+    "contrast_mean_measured": 123.32923328653972,
+    "contrast_mae": 1.356817503705525,
+    "contrast_bias": -0.5415026260355238,
+    "r_width_measured_vs_declared": 0.9999926701010247,
+    "r_contrast_measured_vs_declared": 0.9990217444429049,
+    "r_width_measured_vs_alpha": 0.9999926701010244,
+    "r_contrast_measured_vs_beta": 0.9990217444429067
+  }
+}
