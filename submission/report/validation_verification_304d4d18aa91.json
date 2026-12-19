@@ -3,8 +3,8 @@
   "csv_vs_own_features": {
     "r_alpha_width": 1.0,
     "r_beta_contrast": 0.9999999999999999,
-    "r_alpha_chord": 1.0,
-    "r_beta_brightness": 1.0
+    "r_alpha_chord": 0.9999999999999997,
+    "r_beta_brightness": 0.9999999999999999
   },
   "param_ranges": {
     "width_px": [
@@ -16,12 +16,12 @@
       235.0
     ],
     "chord": [
-      0.045,
-      0.20999999999999996
+      0.035,
+      0.16
     ],
     "brightness": [
-      0.006,
-      0.065
+      0.007,
+      0.072
     ]
   },
   "wav": {
@@ -30,16 +30,16 @@
     "channels": 1,
     "sample_width_bytes": 2,
     "duration_s": 30.0,
-    "float_peak": 0.5820373965644322,
-    "float_peak_dbfs": -4.700982210788876,
+    "float_peak": 0.6940131392249694,
+    "float_peak_dbfs": -3.1726461459782933,
     "pcm_clipped_samples": 0,
-    "pcm_peak_abs": 19072
+    "pcm_peak_abs": 22741
   },
   "audio_wav_diagnostics": {
     "samples": 720000,
     "duration_s": 30.0,
-    "peak": 0.58203125,
-    "peak_dbfs": -4.70107393799151,
+    "peak": 0.694000244140625,
+    "peak_dbfs": -3.172807535314787,
     "clipped_samples": 0,
     "marker_onsets_s": {
       "4.0": 4.0,
@@ -56,8 +56,8 @@
   "audio_mp4_diagnostics": {
     "samples": 720000,
     "duration_s": 30.0,
-    "peak": 0.58123779296875,
-    "peak_dbfs": -4.712923099312286,
+    "peak": 0.704010009765625,
+    "peak_dbfs": -3.0484233184341387,
     "clipped_samples": 0,
     "marker_onsets_s": {
       "4.0": 4.0,
@@ -72,12 +72,25 @@
     "max_abs_sync_error_s": 0.0
   },
   "audio_spectral_check": {
-    "r_audio_low_vs_chord": 0.998922607635172,
-    "r_audio_high_vs_brightness": 0.9998992696199148,
-    "low_amplitude_mae": 0.001294018146399359,
-    "high_amplitude_mae": 7.40496070157028e-05,
-    "low_amplitude_bias": 8.590061015227634e-06,
-    "high_amplitude_bias": -1.1430421252575429e-05
+    "low_band_hz": [
+      150.0,
+      340.0
+    ],
+    "low_edge_hz": 18.0,
+    "low_factor": 2.262,
+    "high_band_hz": [
+      2000.0,
+      5600.0
+    ],
+    "high_edge_hz": 30.0,
+    "high_factor": 1.4142135623730951,
+    "rms_window_s": 0.1,
+    "r_audio_low_vs_chord": 0.9991419794468959,
+    "r_audio_high_vs_brightness": 0.9997904351570952,
+    "low_amplitude_mae": 0.0007702183738288361,
+    "high_amplitude_mae": 0.00015216167783674682,
+    "low_amplitude_bias": 6.162750374154687e-05,
+    "high_amplitude_bias": 9.061193219154188e-06
   },
   "marker_frames_visual": [
     100,
@@ -97,16 +110,16 @@
   "pixel_measurement": {
     "frames": 750,
     "width_px_mean_declared": 149.01350764220228,
-    "width_px_mean_measured": 149.004,
-    "width_px_mae": 0.2765444239365683,
-    "width_px_bias": -0.009507642202286974,
+    "width_px_mean_measured": 149.05733333333333,
+    "width_px_mae": 0.3815166853418531,
+    "width_px_bias": 0.04382569113104636,
     "contrast_mean_declared": 130.9581841602605,
-    "contrast_mean_measured": 130.82792997233074,
-    "contrast_mae": 0.9494837555069637,
-    "contrast_bias": -0.13025418792975582,
-    "r_width_measured_vs_declared": 0.9999791127375639,
-    "r_contrast_measured_vs_declared": 0.9994531789218349,
-    "r_width_measured_vs_alpha": 0.9999791127375629,
-    "r_contrast_measured_vs_beta": 0.9994531789218347
+    "contrast_mean_measured": 130.91451659138997,
+    "contrast_mae": 0.8191595759998669,
+    "contrast_bias": -0.04366756887051103,
+    "r_width_measured_vs_declared": 0.9999633100692875,
+    "r_contrast_measured_vs_declared": 0.9992697270934862,
+    "r_width_measured_vs_alpha": 0.9999633100692883,
+    "r_contrast_measured_vs_beta": 0.9992697270934859
   }
 }

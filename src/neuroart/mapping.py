@@ -24,8 +24,8 @@ class ParameterRanges:
     width_px: tuple[float, float] = (55.0, 330.0)
     contrast: tuple[float, float] = (70.0, 235.0)
     # audio, linear peak amplitudes (softer mix)
-    chord: tuple[float, float] = (0.045, 0.21)
-    brightness: tuple[float, float] = (0.006, 0.065)
+    chord: tuple[float, float] = (0.035, 0.16)
+    brightness: tuple[float, float] = (0.007, 0.072)
 
 
 RANGES = ParameterRanges()

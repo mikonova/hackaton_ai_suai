@@ -51,7 +51,8 @@ def main() -> None:
 
     summary = {"split": args.split, "records": {}, "codec_calibration": {
         "width_line_bias_px": visual.WIDTH_LINE_BIAS_PX,
-        "contrast_codec_bias": visual.CONTRAST_CODEC_BIAS,
+        "contrast_codec_gain": visual.CONTRAST_CODEC_GAIN,
+        "contrast_codec_offset": visual.CONTRAST_CODEC_OFFSET,
     }}
     record_models = {}
 

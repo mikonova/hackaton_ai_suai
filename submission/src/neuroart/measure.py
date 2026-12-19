@@ -130,38 +130,32 @@ def spectral_check_audio(wav_path: Path, chord: np.ndarray,
                          brightness: np.ndarray, sr: int = audio_mod.SR) -> dict:
     """Quantify that low-band and high-band content follow CSV parameters.
 
-    The WAV is filtered into the low chord band and the bright-harmonic band;
-    a 100 ms moving RMS is sampled at the 750 grid points and converted back
-    to linear peak amplitudes using the known waveform factors.
+    Both bands are extracted with the same zero-phase, zero-padded FFT mask
+    used by the synthesiser (tanh skirts, flat passband): 150-340 Hz for the
+    low chord stack and 2000-5600 Hz for the bright retro-synth stack.  A
+    100 ms moving RMS is sampled at the 750 grid points and converted back to
+    linear amplitudes with the agreed factors (2.262 and sqrt(2)).  The
+    2000-5600 Hz skirt rejects the 1800 Hz sync markers completely, so all
+    frames (including marker frames) enter the correlation.
     """
-    from scipy.signal import butter, sosfiltfilt
-
     sig, real_sr = audio_mod.read_wav_pcm16(wav_path)
-    assert real_sr == sr
-
-    def moving_rms(lo_hz: float, hi_hz: float) -> np.ndarray:
-        sos = butter(4, [lo_hz, hi_hz], btype="bandpass", fs=sr, output="sos")
-        y = sosfiltfilt(sos, sig)
-        win = int(0.10 * sr)
-        cs = np.concatenate([[0.0], np.cumsum(y * y)])
-        idx = np.arange(750) * int(round(0.04 * sr))
-        lo_i = np.clip(idx - win // 2, 0, len(y))
-        hi_i = np.clip(idx + win // 2, 0, len(y))
-        return np.sqrt(np.maximum(cs[hi_i] - cs[lo_i], 0.0) / (hi_i - lo_i))
-
-    # Low chord: the three equal pad fundamentals (196, 247, 294 Hz, each
-    # chord/3) plus the bass instrument's 2nd/3rd harmonics at 196/294 Hz.
-    # Every low-band source is proportional to chord(t); the fixed conversion
-    # factor (RMS -> chord) is calibrated on validation (2.262, includes
-    # passband response and the bass harmonic body).  Drums stay below 140 Hz
-    # and pad/harp overtones above 380 Hz, outside this band.
-    low_est = moving_rms(150.0, 340.0) * 2.262
-    # Solo bowed string 1568 Hz: the fundamental amplitude equals brightness(t).
-    # Its vibrato sidebands stay inside 1500-1640 Hz, harmonics start at 3136 Hz
-    # and bow noise is kept outside the band, so RMS = amplitude / sqrt(2).
-    high_est = moving_rms(1500.0, 1640.0) * math.sqrt(2.0)
+    if real_sr != sr:
+        raise ValueError(f"unexpected sample rate {real_sr}")
+    low_est = (audio_mod.band_rms_series(sig, *audio_mod.LOW_BAND,
+                                         audio_mod.LOW_EDGE, sr=sr)
+               * audio_mod.LOW_FACTOR)
+    high_est = (audio_mod.band_rms_series(sig, *audio_mod.HIGH_BAND,
+                                          audio_mod.HIGH_EDGE, sr=sr)
+                * audio_mod.HIGH_FACTOR)
 
     return {
+        "low_band_hz": list(audio_mod.LOW_BAND),
+        "low_edge_hz": audio_mod.LOW_EDGE,
+        "low_factor": audio_mod.LOW_FACTOR,
+        "high_band_hz": list(audio_mod.HIGH_BAND),
+        "high_edge_hz": audio_mod.HIGH_EDGE,
+        "high_factor": audio_mod.HIGH_FACTOR,
+        "rms_window_s": audio_mod.RMS_WINDOW_S,
         "r_audio_low_vs_chord": float(np.corrcoef(low_est, chord)[0, 1]),
         "r_audio_high_vs_brightness": float(np.corrcoef(high_est, brightness)[0, 1]),
         "low_amplitude_mae": float(np.mean(np.abs(low_est - chord))),
