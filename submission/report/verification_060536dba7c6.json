@@ -30,16 +30,16 @@
     "channels": 1,
     "sample_width_bytes": 2,
     "duration_s": 30.0,
-    "float_peak": 0.5672969031730002,
-    "float_peak_dbfs": -4.9237917441315995,
+    "float_peak": 0.6125449673250392,
+    "float_peak_dbfs": -4.257240479046807,
     "pcm_clipped_samples": 0,
-    "pcm_peak_abs": 18589
+    "pcm_peak_abs": 20071
   },
   "audio_wav_diagnostics": {
     "samples": 720000,
     "duration_s": 30.0,
-    "peak": 0.567291259765625,
-    "peak_dbfs": -4.923878150838888,
+    "peak": 0.612518310546875,
+    "peak_dbfs": -4.257618480473279,
     "clipped_samples": 0,
     "marker_onsets_s": {
       "4.0": 4.0,
@@ -56,8 +56,8 @@
   "audio_mp4_diagnostics": {
     "samples": 720000,
     "duration_s": 30.0,
-    "peak": 0.56646728515625,
-    "peak_dbfs": -4.936503332476939,
+    "peak": 0.6094970703125,
+    "peak_dbfs": -4.300567551532916,
     "clipped_samples": 0,
     "marker_onsets_s": {
       "4.0": 4.0,
@@ -72,12 +72,12 @@
     "max_abs_sync_error_s": 0.0
   },
   "audio_spectral_check": {
-    "r_audio_low_vs_chord": 0.9985821137482469,
-    "r_audio_high_vs_brightness": 0.9999594465583088,
-    "low_amplitude_mae": 0.0012234972668387404,
-    "high_amplitude_mae": 8.250558943120598e-05,
-    "low_amplitude_bias": 5.3227911737616285e-06,
-    "high_amplitude_bias": -1.4976552546061045e-05
+    "r_audio_low_vs_chord": 0.9985806737466262,
+    "r_audio_high_vs_brightness": 0.9999232035120407,
+    "low_amplitude_mae": 0.0012241722559360817,
+    "high_amplitude_mae": 8.492552061769134e-05,
+    "low_amplitude_bias": 5.403177639808502e-06,
+    "high_amplitude_bias": -1.157926528604646e-05
   },
   "marker_frames_visual": [
     100,

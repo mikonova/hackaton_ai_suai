@@ -34,8 +34,8 @@ def plot_spectrogram(wav_path: Path, out_png: Path, record_id: str) -> None:
     ax.set_xlim(0, 30)
     ax.set_xlabel("Время, с")
     ax.set_ylabel("Частота, Гц")
-    ax.set_title(f"Спектрограмма {record_id}: синт-пэд 196–294 Гц + обертоны, "
-                 "арфа, бас 98 Гц, FM-колокол 1568 Гц, барабаны 120 BPM, маркеры 1800 Гц",
+    ax.set_title(f"Спектрограмма {record_id}: пэд 196–294 Гц, арфа, бас 98 Гц, "
+                 "смычковый голос 1568 Гц, челеста, барабаны 120 BPM, маркеры 1800 Гц",
                  fontsize=9.5)
     cbar = fig.colorbar(mesh, ax=ax, pad=0.01)
     cbar.set_label("дБ (отн. макс.)")

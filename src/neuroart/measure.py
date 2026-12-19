@@ -156,10 +156,9 @@ def spectral_check_audio(wav_path: Path, chord: np.ndarray,
     # passband response and the bass harmonic body).  Drums stay below 140 Hz
     # and pad/harp overtones above 380 Hz, outside this band.
     low_est = moving_rms(150.0, 340.0) * 2.262
-    # FM glass bell 1568 Hz: the FM carrier amplitude equals brightness(t)
-    # (FM is normalized by J0(index)); its inharmonic sidebands start at
-    # 784 Hz and 3136 Hz.  Band 1500-1640 Hz isolates the carrier, so
-    # RMS = amplitude / sqrt(2) and amplitude = RMS * sqrt(2).
+    # Solo bowed string 1568 Hz: the fundamental amplitude equals brightness(t).
+    # Its vibrato sidebands stay inside 1500-1640 Hz, harmonics start at 3136 Hz
+    # and bow noise is kept outside the band, so RMS = amplitude / sqrt(2).
     high_est = moving_rms(1500.0, 1640.0) * math.sqrt(2.0)
 
     return {
