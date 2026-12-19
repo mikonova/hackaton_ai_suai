@@ -6,11 +6,13 @@ Parameter definitions (agreed before looking at test):
   * contrast -- peak 8-bit brightness of the wave core lines, 0..255
                 (maximum RGB channel of the brightest core pixels).
 
-The ribbon consists of N_STRANDS flowing polylines.  All strands share the
-same oscillation amplitude A, while their vertical offsets fill a spread s:
-    2*A + s = width.
-Every strand covers at least one full wavelength across the canvas, hence
-each frame reaches the declared top/bottom extent.
+The ribbon consists of N_STRANDS flowing polylines.  Every strand has its
+own travelling wave: strand-specific wavelength and speed, opposite-running
+second harmonic, phase warp and a slowly moving local amplitude modulation.
+The strands therefore bend, pinch and weave independently instead of merely
+shifting together in x.  To keep the declared parameter exact, each frame's
+whole strand field is affinely normalised vertically so that its top/bottom
+extent equals width.
 """
 from __future__ import annotations
 
@@ -28,7 +30,7 @@ X_LEFT, X_RIGHT = 14, 754
 N_STRANDS = 30
 WAVELENGTH = 560.0
 OMEGA = 2.0 * math.pi * 0.21        # temporal angular frequency, rad/s
-SPREAD_FRAC = 0.46                  # fraction of width used as ribbon spread
+SPREAD_FRAC = 0.46                  # nominal ribbon spread share of width
 SUPERSAMPLE = 2
 
 MARKER_FRAMES = (100, 375, 650)
@@ -99,7 +101,7 @@ def _make_sparkles(n: int = 84, seed: int = 11):
     rng = np.random.default_rng(seed)
     return {
         "x0": rng.uniform(0.0, X_RIGHT - X_LEFT, n),
-        "u": rng.uniform(-0.80, 0.80, n),
+        "u": rng.uniform(-0.70, 0.70, n),
         "speed": rng.uniform(-28.0, 28.0, n),
         "phase": rng.uniform(0.0, 2.0 * math.pi, n),
         "freq": rng.uniform(0.35, 1.15, n),
@@ -118,17 +120,64 @@ WIDTH_LINE_BIAS_PX = 1.5
 CONTRAST_CODEC_BIAS = 4.75
 
 
+def _field_raw(x, t: float, u):
+    """Unnormalised ribbon field for lateral position x and strand label u.
+
+    Every strand (unique u in [-1, 1]) gets its own wavelength, phase speed
+    and phase warp on the main travelling wave, plus an opposite-running
+    second harmonic and a moving local amplitude modulation.  This makes the
+    strands deform independently (breathe, pinch, weave) while remaining
+    smooth curves.  The raw field is vertically normalised per frame in
+    `_geometry`, so the overall top/bottom extent is exactly `width`.
+    """
+    x = np.asarray(x, dtype=np.float64)
+    u = np.asarray(u, dtype=np.float64)
+    tau = 2.0 * math.pi
+
+    lam1 = WAVELENGTH * (0.92 + 0.07 * u + 0.05 * np.sin(2.7 * u + 0.4))
+    om1 = OMEGA * (0.90 + 0.06 * np.cos(1.9 * u - 0.3) + 0.04 * np.sin(3.1 * u))
+    ph1 = 0.55 * u + 0.25 * np.sin(2.3 * u + 0.8)
+
+    lam2 = lam1 * (0.50 + 0.04 * np.sin(2.1 * u + 1.2))
+    om2 = -0.10 * (0.88 + 0.16 * np.cos(1.4 * u + 0.5))
+    ph2 = 1.2 * u + 0.45 * np.sin(1.7 * u)
+    a2 = 0.16 + 0.055 * np.sin(2.6 * u + 0.2)
+
+    lmod = 430.0 + 100.0 * np.sin(1.3 * u + 0.6)
+    omod = 0.075 * (1.0 + 0.30 * np.sin(1.8 * u))
+    pmod = 1.2 * u + 0.6 * np.sin(2.2 * u)
+    mdepth = 0.18 + 0.05 * np.cos(1.5 * u)
+
+    lwarp = 480.0 + 110.0 * np.sin(1.9 * u + 2.0)
+    owarp = -0.055 + 0.035 * np.sin(2.4 * u)
+    pwarp = 0.9 * u + 0.4 * np.cos(2.0 * u)
+    warp = 0.40 + 0.10 * np.sin(2.8 * u + 0.3)
+
+    phi1 = (tau * x / lam1 - om1 * t + ph1
+            + warp * np.sin(tau * x / lwarp + owarp * t + pwarp))
+    phi2 = tau * x / lam2 + om2 * t + ph2
+    wave = np.sin(phi1) + a2 * np.sin(phi2)
+    wave *= 1.0 + mdepth * np.cos(tau * x / lmod + omod * t + pmod)
+    return SPREAD_FRAC * u + (1.0 - SPREAD_FRAC) * wave
+
+
+def _geometry(t: float, width: float):
+    """Normalised strand curves plus the raw-field mapping for the sparkles."""
+    eff_width = max(float(width) - WIDTH_LINE_BIAS_PX, 4.0)
+    raw = _field_raw(_X_SAMPLES[None, :], t, _STRAND_U[:, None])
+    raw_min = float(raw.min())
+    raw_max = float(raw.max())
+    raw_mid = 0.5 * (raw_min + raw_max)
+    raw_span = max(raw_max - raw_min, 1e-6)
+    scale = eff_width / raw_span
+    ys = WAVE_CY + (raw - raw_mid) * scale
+    return _X_SAMPLES, ys, raw_mid, scale, eff_width
+
+
 def wave_geometry(t: float, width: float):
     """Return (x_samples, y_strands_pixels) in final-frame coordinates."""
-    width = max(float(width) - WIDTH_LINE_BIAS_PX, 4.0)
-    spread = SPREAD_FRAC * width
-    amp = 0.5 * (width - spread)
-    offsets = _STRAND_U * (spread / 2.0)             # fixed order top->bottom
-    # Slight phase shear per strand gives the woven/layered look while each
-    # strand still reaches its own extrema (+/- amp).
-    phase = -OMEGA * t + 0.62 * _STRAND_U
-    ys = WAVE_CY + offsets[:, None] + amp * np.sin(_X_PHASE[None, :] + phase[:, None])
-    return _X_SAMPLES, ys
+    xs, ys, _, _, _ = _geometry(t, width)
+    return xs, ys
 
 
 def render_frame(frame_idx: int, width: float, contrast: float,
@@ -137,7 +186,7 @@ def render_frame(frame_idx: int, width: float, contrast: float,
     t = frame_idx / FPS
     declared_contrast = float(np.clip(contrast, 0.0, 255.0))
     contrast = float(np.clip(declared_contrast - CONTRAST_CODEC_BIAS, 0.0, 255.0))
-    xs, ys = wave_geometry(t, width)
+    xs, ys, raw_mid, raw_scale, eff_width = _geometry(t, width)
 
     S = SUPERSAMPLE
     # --- glow layer (drawn supersampled, blurred, added to background) ---
@@ -158,15 +207,13 @@ def render_frame(frame_idx: int, width: float, contrast: float,
         pts = list(zip((xs * S).tolist(), (ys[j] * S).tolist()))
         cdraw.line(pts, fill=col, width=max(1, S), joint="curve")
 
-    # --- bright neon dust inside the ribbon (gradient + layered glow) ---
-    eff_width = max(float(width) - WIDTH_LINE_BIAS_PX, 4.0)
-    spread = SPREAD_FRAC * eff_width
-    amp = 0.5 * (eff_width - spread)
+    # --- bright neon dust riding the independently deforming strands ---
     span_x = X_RIGHT - X_LEFT
     xp = X_LEFT + np.mod(_SPARKLES["x0"] + _SPARKLES["speed"] * t, span_x)
     up = _SPARKLES["u"]
-    yp = (WAVE_CY + up * (spread / 2.0)
-          + amp * np.sin(2.0 * math.pi * xp / WAVELENGTH - OMEGA * t + 0.62 * up))
+    raw_sp = _field_raw(xp, t, up)
+    yp = WAVE_CY + (raw_sp - raw_mid) * raw_scale
+    yp = np.clip(yp, WAVE_CY - 0.5 * eff_width, WAVE_CY + 0.5 * eff_width)
     twinkle = 0.95 + 0.04 * np.sin(2.0 * math.pi * _SPARKLES["freq"] * t + _SPARKLES["phase"])
     dust_cols = _dust_palette(up, _SPARKLES["phase"], t)
     for i in range(len(xp)):

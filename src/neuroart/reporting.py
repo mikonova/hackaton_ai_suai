@@ -25,17 +25,17 @@ def plot_spectrogram(wav_path: Path, out_png: Path, record_id: str) -> None:
                             noverlap=768, scaling="spectrum", mode="magnitude")
     db = 20.0 * np.log10(np.maximum(Sxx, 1e-7))
     fig, ax = plt.subplots(figsize=(12, 4.2), dpi=120)
-    m = f <= 9200
+    m = f <= 11600
     mesh = ax.pcolormesh(t, f[m], db[m], shading="auto", cmap="magma",
                          vmin=-120, vmax=-20)
     for t0 in audio_mod.MARKER_TIMES:
         ax.axvline(t0, color="cyan", lw=0.7, ls="--", alpha=0.7)
-    ax.set_ylim(0, 9200)
+    ax.set_ylim(0, 11600)
     ax.set_xlim(0, 30)
     ax.set_xlabel("Время, с")
     ax.set_ylabel("Частота, Гц")
-    ax.set_title(f"Спектрограмма {record_id}: струнный пэд 196–294 Гц, арфа, "
-                 "бас 98 Гц, стеклянный тембр 1568/3136/4328/8467 Гц, маркеры 1800 Гц",
+    ax.set_title(f"Спектрограмма {record_id}: синт-пэд 196–294 Гц + обертоны, "
+                 "арфа, бас 98 Гц, FM-колокол 1568 Гц, барабаны 120 BPM, маркеры 1800 Гц",
                  fontsize=9.5)
     cbar = fig.colorbar(mesh, ax=ax, pad=0.01)
     cbar.set_label("дБ (отн. макс.)")

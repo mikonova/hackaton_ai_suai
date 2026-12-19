@@ -30,16 +30,16 @@
     "channels": 1,
     "sample_width_bytes": 2,
     "duration_s": 30.0,
-    "float_peak": 0.4526914541910263,
-    "float_peak_dbfs": -6.883954078847414,
+    "float_peak": 0.5672969031730002,
+    "float_peak_dbfs": -4.9237917441315995,
     "pcm_clipped_samples": 0,
-    "pcm_peak_abs": 14833
+    "pcm_peak_abs": 18589
   },
   "audio_wav_diagnostics": {
     "samples": 720000,
     "duration_s": 30.0,
-    "peak": 0.452667236328125,
-    "peak_dbfs": -6.884418764693331,
+    "peak": 0.567291259765625,
+    "peak_dbfs": -4.923878150838888,
     "clipped_samples": 0,
     "marker_onsets_s": {
       "4.0": 4.0,
@@ -56,8 +56,8 @@
   "audio_mp4_diagnostics": {
     "samples": 720000,
     "duration_s": 30.0,
-    "peak": 0.452484130859375,
-    "peak_dbfs": -6.887932948006837,
+    "peak": 0.56646728515625,
+    "peak_dbfs": -4.936503332476939,
     "clipped_samples": 0,
     "marker_onsets_s": {
       "4.0": 4.0,
@@ -72,12 +72,12 @@
     "max_abs_sync_error_s": 0.0
   },
   "audio_spectral_check": {
-    "r_audio_low_vs_chord": 0.9985386288154628,
-    "r_audio_high_vs_brightness": 0.9999812092256761,
-    "low_amplitude_mae": 0.0011977106472283161,
-    "high_amplitude_mae": 5.423224946440586e-05,
-    "low_amplitude_bias": -1.4493034248641938e-06,
-    "high_amplitude_bias": 9.513320055874312e-06
+    "r_audio_low_vs_chord": 0.9985821137482469,
+    "r_audio_high_vs_brightness": 0.9999594465583088,
+    "low_amplitude_mae": 0.0012234972668387404,
+    "high_amplitude_mae": 8.250558943120598e-05,
+    "low_amplitude_bias": 5.3227911737616285e-06,
+    "high_amplitude_bias": -1.4976552546061045e-05
   },
   "marker_frames_visual": [
     100,
@@ -97,16 +97,16 @@
   "pixel_measurement": {
     "frames": 750,
     "width_px_mean_declared": 138.03435597084106,
-    "width_px_mean_measured": 137.99733333333333,
-    "width_px_mae": 0.25162915357995774,
-    "width_px_bias": -0.037022637507735295,
+    "width_px_mean_measured": 138.00933333333333,
+    "width_px_mae": 0.2748115737361219,
+    "width_px_bias": -0.02502263750773529,
     "contrast_mean_declared": 150.66886728725765,
-    "contrast_mean_measured": 150.11189993286132,
-    "contrast_mae": 1.518431451029169,
-    "contrast_bias": -0.556967354396325,
-    "r_width_measured_vs_declared": 0.9999788267683938,
-    "r_contrast_measured_vs_declared": 0.9993172312231998,
-    "r_width_measured_vs_alpha": 0.999978826768394,
-    "r_contrast_measured_vs_beta": 0.999317231223199
+    "contrast_mean_measured": 150.041223236084,
+    "contrast_mae": 1.3062448177470685,
+    "contrast_bias": -0.6276440511736687,
+    "r_width_measured_vs_declared": 0.9999716847610262,
+    "r_contrast_measured_vs_declared": 0.9995795066741644,
+    "r_width_measured_vs_alpha": 0.9999716847610259,
+    "r_contrast_measured_vs_beta": 0.9995795066741653
   }
 }

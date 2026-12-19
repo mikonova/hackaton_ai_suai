@@ -149,14 +149,17 @@ def spectral_check_audio(wav_path: Path, chord: np.ndarray,
         hi_i = np.clip(idx + win // 2, 0, len(y))
         return np.sqrt(np.maximum(cs[hi_i] - cs[lo_i], 0.0) / (hi_i - lo_i))
 
-    # Low chord: three equal fundamentals (196, 247, 294 Hz), each chord/3.
-    # RMS = chord * sqrt(3/2)/3 = chord / sqrt(6) = chord * 0.408248...
-    # In the 150-340 Hz passband the filter response at the three tones gives
-    # a fixed +0.8 % scale correction measured on validation (2.4697 vs
-    # sqrt(6)=2.4495); overtones and harp live above 380 Hz.
-    low_est = moving_rms(150.0, 340.0) * 2.4697
-    # Glass chime carrier 1568 Hz = brightness; upper partials start at 3136.
-    # Band 1500-1640 Hz isolates the carrier, RMS = amplitude / sqrt(2).
+    # Low chord: the three equal pad fundamentals (196, 247, 294 Hz, each
+    # chord/3) plus the bass instrument's 2nd/3rd harmonics at 196/294 Hz.
+    # Every low-band source is proportional to chord(t); the fixed conversion
+    # factor (RMS -> chord) is calibrated on validation (2.262, includes
+    # passband response and the bass harmonic body).  Drums stay below 140 Hz
+    # and pad/harp overtones above 380 Hz, outside this band.
+    low_est = moving_rms(150.0, 340.0) * 2.262
+    # FM glass bell 1568 Hz: the FM carrier amplitude equals brightness(t)
+    # (FM is normalized by J0(index)); its inharmonic sidebands start at
+    # 784 Hz and 3136 Hz.  Band 1500-1640 Hz isolates the carrier, so
+    # RMS = amplitude / sqrt(2) and amplitude = RMS * sqrt(2).
     high_est = moving_rms(1500.0, 1640.0) * math.sqrt(2.0)
 
     return {
